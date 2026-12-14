@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Перенаправление…</title>
+  <!-- Запасной вариант для статического хостинга без SPA-fallback (например, GitHub Pages):
+       запоминаем адрес и возвращаем пользователя на главную, где React восстановит /contact -->
+  <script>
+    (function () {
+      "use strict";
+      try {
+        window.sessionStorage.setItem("dc-redirect", window.location.href);
+      } catch (ignore) {
+        return;
+      }
+      window.location.replace(window.location.pathname.replace(/\/[^/]*$/, "/"));
+    }());
+  </script>
+</head>
+<body></body>
+</html>
