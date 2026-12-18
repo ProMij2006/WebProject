@@ -492,3 +492,68 @@ body.has-dialog { overflow: hidden; }
 .details h3 + p { margin-top: 4px; }
 .details img { width: 100%; max-height: 40vh; object-fit: contain; }
 .details p { line-height: 1.5; }
+
+
+/* Исправление шапки */
+@media (min-width: 992px) {
+  .topbar__inner {
+    max-width: 1270px;
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  .menu {
+    flex: 1;
+  }
+
+  .menu__list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+  }
+
+  .menu__link {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  .topbar__logo {
+    flex-shrink: 0;
+    width: 124px;
+  }
+
+  .topbar__logo img {
+    width: 100%;
+    height: auto;
+  }
+
+  .topbar__cta {
+    flex-shrink: 0;
+    min-width: 126px;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1170px) {
+  .topbar__inner {
+    gap: 20px;
+  }
+
+  .menu__list {
+    gap: 16px;
+  }
+
+  .menu__link {
+    font-size: 12px;
+  }
+
+  .topbar__logo {
+    width: min(14vw, 184px);
+  }
+
+  .topbar__cta {
+    min-width: 150px;
+  }
+}
