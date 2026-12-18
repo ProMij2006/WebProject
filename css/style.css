@@ -240,10 +240,18 @@ button { font: inherit; cursor: pointer; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(var(--shift, 50%) * -1)); } }
 @media (prefers-reduced-motion: reduce) { .marquee__row { animation: none !important; } html { scroll-behavior: auto; } .menu, .submenu, .faq__a, .review { transition: none; } }
 
-.btn[disabled] { opacity: .7; cursor: progress; }
-.btn__spinner { display: none; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
-.btn.is-loading .btn__spinner { display: inline-block; }
-@keyframes spin { to { transform: rotate(360deg); } }
+/* ================= FAQ ================= */
+.faq { padding-bottom: 50px; }
+.faq .title { margin-bottom: 30px; }
+.faq__list { counter-reset: q; max-width: 1140px; margin: 0 auto; }
+.faq__item { counter-increment: q; position: relative; padding: 8px 14px 8px 34px; border: 2px solid transparent; transition: border-color .3s; }
+.faq__item::before { content: counter(q) "."; position: absolute; left: 6px; top: 15px; font-size: 11px; font-weight: 700; color: var(--muted); width: 24px; text-align: right; }
+.faq__q { display: block; width: 100%; padding: 8px 0; border: 0; background: none; text-align: left; font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--navy); transition: color .3s; }
+.faq__a { height: 0; overflow: hidden; visibility: hidden; transition: height .35s ease, visibility 0s linear .35s; }
+.faq__item.is-open .faq__a { visibility: visible; transition-delay: 0s; }
+.faq__a p { padding: 2px 0 10px; font-size: 16px; line-height: 1.5; }
+.faq__item.is-open { border-color: var(--red); }
+.faq__item.is-open .faq__q { color: var(--red); }
 
 /* ================= ФОРМА ================= */
 .contact { position: relative; overflow: hidden; background: linear-gradient(180deg, #080a18, #05060e); color: #fff; padding: 56px 0 44px; }
@@ -427,11 +435,10 @@ button { font: inherit; cursor: pointer; }
   .clients__text { max-width: 700px; }
   .marquee { gap: 11px; }
   .marquee__row li { width: 280px; height: 150px; padding: 12px; }
-  .contact__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .contact__title { text-align: left; font-size: 30px; }
-  .contact__text { text-align: left; }
-  .form { margin-top: 0; }
-  .contact__deco--top { width: 230px; height: 190px; }
+  .faq { padding-top: 76px; padding-bottom: 86px; }
+  .faq .title { margin-bottom: 80px; }
+  .faq__item { padding: 12px 20px 12px 34px; }
+  .faq__q { padding: 4px 0; }
   .contact { padding: 37px 0 78px; }
   .contact__inner { grid-template-columns: 5fr 4fr; gap: 70px; }
   .contact__info { display: flex; flex-direction: column; padding-top: 0; }
