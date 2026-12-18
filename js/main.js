@@ -13,7 +13,9 @@
         return Array.from((root || document).querySelectorAll(selector));
     }
 
-/* P2-J01 */
+    function pad(number) {
+        return String(number).padStart(2, "0");
+    }
 
 /* P3-J01 */
 
@@ -147,13 +149,106 @@
         });
     }
 
-/* P2-J02 */
+    /* ---------- Слайдер отзывов ---------- */
+
+    function initSlider() {
+        const slider = one("#slider");
+        const slides = all(".review", slider);
+        const current = one("#cur");
+        const total = one("#total");
+        let index = 0;
+        let touchStart = null;
+
+        function show(next) {
+            index = (next + slides.length) % slides.length;
+            slides.forEach(function (slide, position) {
+                if (position === index) {
+                    slide.hidden = false;
+                    window.requestAnimationFrame(function () {
+                        slide.classList.add("is-active");
+                    });
+                } else {
+                    slide.classList.remove("is-active");
+                    slide.hidden = true;
+                }
+            });
+            current.textContent = pad(index + 1);
+        }
+
+        total.textContent = pad(slides.length);
+        one("#prev").addEventListener("click", function () {
+            show(index - 1);
+        });
+        one("#next").addEventListener("click", function () {
+            show(index + 1);
+        });
+        slider.addEventListener("touchstart", function (event) {
+            touchStart = event.changedTouches[0].clientX;
+        }, {passive: true});
+        slider.addEventListener("touchend", function (event) {
+            const delta = event.changedTouches[0].clientX - touchStart;
+            if (touchStart !== null && Math.abs(delta) > 50) {
+                show(index - Math.sign(delta));
+            }
+            touchStart = null;
+        }, {passive: true});
+        show(0);
+    }
 
 /* P3-J02 */
 
 /* P3-J03 */
 
-/* P2-J03 */
+    /* ---------- Бесконечные ленты логотипов ---------- */
+
+    function initMarquee() {
+        const rows = all(".marquee__row");
+        const speeds = [25, 30]; // px в секунду
+        let timer = null;
+
+        function build(row, index) {
+            all("[data-clone]", row).forEach(function (clone) {
+                clone.remove();
+            });
+            const items = all("li", row);
+            const setWidth = items.reduce(function (sum, item) {
+                return sum + item.offsetWidth + parseFloat(window.getComputedStyle(item).marginRight);
+            }, 0);
+            if (setWidth === 0) {
+                return;
+            }
+            // копий нужно столько, чтобы лента всегда перекрывала экран
+            const copies = Math.ceil(window.innerWidth / setWidth);
+            Array.from({length: copies}).forEach(function () {
+                items.forEach(function (item) {
+                    const clone = item.cloneNode(true);
+                    clone.setAttribute("data-clone", "");
+                    clone.setAttribute("aria-hidden", "true");
+                    one("img", clone).alt = "";
+                    row.appendChild(clone);
+                });
+            });
+            const duration = setWidth / speeds[index % speeds.length];
+            row.style.setProperty("--shift", setWidth + "px");
+            row.style.animationDuration = duration + "s";
+            // вторая лента стартует с другого места, чтобы ряды не двигались синхронно
+            row.style.animationDelay = (
+                index % 2 === 1
+                ? "-" + (duration / 2) + "s"
+                : "0s"
+            );
+        }
+
+        function buildAll() {
+            rows.forEach(build);
+        }
+
+        buildAll();
+        window.addEventListener("resize", function () {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(buildAll, 250);
+        });
+    }
 
     /* ---------- Видео в шапке ---------- */
 
@@ -165,12 +260,39 @@
         }
     }
 
-/* P2-J04 */
+    function initDetails() {
+        const dialog = one("#details");
+        const title = one("#details-title");
+        const content = one("#details-content");
+        all("[data-details]").forEach(function (link) {
+            link.addEventListener("click", function (event) {
+                event.preventDefault();
+                content.replaceChildren();
+                if (link.dataset.details === "team") {
+                    title.textContent = link.textContent;
+                    all(".person").forEach(function (person) {
+                        const name = document.createElement("h3");
+                        name.textContent = one(".person__name", person).textContent;
+                        content.append(name, one(".person__role", person).cloneNode(true));
+                    });
+                } else {
+                    title.textContent = one(".case__title", link).textContent;
+                    const image = document.createElement("img");
+                    image.src = link.getAttribute("href");
+                    image.alt = "";
+                    const description = document.createElement("p");
+                    description.textContent = link.dataset.details;
+                    content.append(image, description);
+                }
+                dialog.showModal();
+            });
+        });
+    }
 
-/* P2-J05 */
+    initDetails();
     initVideo();
     initMenu();
-/* P2-J06 */
+    initSlider();
 /* P3-J04 */
-/* P2-J07 */
+    initMarquee();
 }());
