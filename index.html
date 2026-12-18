@@ -404,5 +404,22 @@
   </div>
 </footer>
 
+<script>
+document.addEventListener("submit", function (event) {
+    if (event.target.id !== "contactForm" ||
+        event.defaultPrevented) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const status = document.getElementById("formStatus");
+
+    status.className = "form__status is-error";
+    status.textContent =
+        "Форма не загрузилась. Обновите страницу и попробуйте ещё раз.";
+});
+</script>
+  
 </body>
 </html>
