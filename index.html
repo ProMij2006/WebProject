@@ -1,10 +1,218 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поддержка сайтов на Drupal — Drupal-coder</title>
+  <meta name="description" content="Сопровождение и поддержка сайтов на CMS Drupal любых версий и запущенности.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/vendor/jquery.min.js" defer></script>
+
+  <script src="js/main.js" defer></script>
+<!-- P3-H02 -->
 </head>
 <body>
+
+<header class="header" id="top">
+  <video class="header__video" autoplay muted loop playsinline preload="auto" poster="video/poster.jpg">
+    <source src="video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="header__shade"></div>
+
+  <!-- Меню: на смартфоне — фиксированная панель внизу экрана -->
+  <div class="topbar" id="topbar">
+    <div class="topbar__inner container">
+      <a class="topbar__logo" href="#top" aria-label="Drupal-coder — на главную">
+        <img src="img/logo.svg" width="130" height="25" alt="Drupal-coder">
+      </a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Главное меню">
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link is-active" href="#top">Поддержка Drupal</a></li>
+          <li class="menu__item menu__item--dropdown">
+            <button class="menu__link menu__toggle" type="button" aria-expanded="false" aria-haspopup="true">Администрирование</button>
+            <ul class="submenu">
+              <li><a href="#support">Миграция</a></li>
+              <li><a href="#support">Бэкапы</a></li>
+              <li><a href="#support">Аудит безопасности</a></li>
+              <li><a href="#support">Оптимизация скорости</a></li>
+              <li><a href="#support">Переезд на HTTPS</a></li>
+            </ul>
+          </li>
+          <li class="menu__item"><a class="menu__link" href="#tariffs">Продвижение</a></li>
+          <li class="menu__item"><a class="menu__link" href="#cases">Реклама</a></li>
+          <li class="menu__item menu__item--dropdown">
+            <button class="menu__link menu__toggle" type="button" aria-expanded="false" aria-haspopup="true">О нас</button>
+            <ul class="submenu">
+              <li><a href="#team">Команда</a></li>
+              <li><a href="#clients">DrupalGive</a></li>
+              <li><a href="#cases">Блог</a></li>
+              <li><a href="#faq">Курсы Drupal</a></li>
+            </ul>
+          </li>
+          <li class="menu__item"><a class="menu__link" href="#cases">Проекты</a></li>
+          <li class="menu__item"><a class="menu__link" href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+<!-- P3-H03 -->
+    </div>
+  </div>
+
+  <div class="hero container">
+    <div class="hero__text">
+      <h1 class="hero__title">Поддержка<br>сайтов на&nbsp;Drupal</h1>
+      <p class="hero__subtitle">Сопровождение и поддержка сайтов<br>на CMS Drupal любых версий и запущенности</p>
+      <a class="btn btn--outline hero__btn" href="#tariffs">Тарифы</a>
+    </div>
+    <ul class="stats">
+      <li class="stat stat--first">
+        <span class="stat__value">#1 <img src="img/cup.png" width="59" height="58" alt=""></span>
+        <span class="stat__text">Drupal-разработчик<br>в России по версии<br>Рейтинга Рунета</span>
+      </li>
+      <li class="stat"><span class="stat__value">3+</span><span class="stat__text">средний опыт<br>специалистов более<br>3 лет</span></li>
+      <li class="stat"><span class="stat__value">14</span><span class="stat__text">лет опыта в сфере<br>Drupal</span></li>
+      <li class="stat"><span class="stat__value">50+</span><span class="stat__text">модулей и тем<br>в формате DrupalGive</span></li>
+      <li class="stat"><span class="stat__value">90 000+</span><span class="stat__text">часов поддержки<br>сайтов на Drupal</span></li>
+      <li class="stat"><span class="stat__value">300+</span><span class="stat__text">Проектов<br>на поддержке</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Компетенции -->
+  <section class="section competence" id="competence">
+    <div class="container">
+      <h2 class="title title--left">13 лет совершенствуем компетенции в&nbsp;Друпал поддержке!</h2>
+      <p class="lead">Разрабатываем и оптимизируем модули, расширяем функциональность сайтов, обновляем дизайн</p>
+      <ul class="icons">
+        <li class="icons__item"><img src="img/icons/competency-1.svg" width="81" height="81" alt=""><span>Добавление<br>информации на сайт,<br>создание новых<br>разделов</span></li>
+        <li class="icons__item"><img src="img/icons/competency-2.svg" width="81" height="81" alt=""><span>Разработка<br>и оптимизация<br>модулей сайта</span></li>
+        <li class="icons__item"><img src="img/icons/competency-3.svg" width="81" height="81" alt=""><span>Интеграция с CRM,<br>1С, платежными<br>системами, любыми<br>веб-сервисами</span></li>
+        <li class="icons__item"><img src="img/icons/competency-4.svg" width="81" height="81" alt=""><span>Любые доработки<br>функционала<br>и дизайна</span></li>
+        <li class="icons__item"><img src="img/icons/competency-5.svg" width="81" height="81" alt=""><span>Аудит и мониторинг<br>безопасности Drupal<br>сайтов</span></li>
+        <li class="icons__item"><img src="img/icons/competency-6.svg" width="81" height="81" alt=""><span>Миграция, импорт<br>контента и апгрейд<br>Drupal</span></li>
+        <li class="icons__item"><img src="img/icons/competency-7.svg" width="81" height="81" alt=""><span>Оптимизация<br>и ускорение<br>Drupal-сайтов</span></li>
+        <li class="icons__item"><img src="img/icons/competency-8.svg" width="81" height="81" alt=""><span>Веб-маркетинг,<br>консультации<br>и работы по SEO</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Поддержка + экспертиза -->
+  <section class="support" id="support">
+    <div class="container">
+      <h2 class="title">Поддержка<br>от Drupal-coder</h2>
+      <ul class="cards">
+        <li class="card"><span class="card__num">01.</span><h3 class="card__title">Постановка задачи по Email</h3><p class="card__text">Удобная и привычная модель постановки задач, при которой задачи фиксируются и никогда не теряются.</p><img class="card__img" src="img/icons/support1.svg" width="84" height="84" alt=""></li>
+        <li class="card"><span class="card__num">02.</span><h3 class="card__title">Система Helpdesk – отчетность, прозрачность</h3><p class="card__text">Возможность посмотреть все заявки в работе и отработанные часы в личном кабинете через браузер.</p><img class="card__img" src="img/icons/support2.svg" width="84" height="84" alt=""></li>
+        <li class="card"><span class="card__num">03.</span><h3 class="card__title">Расширенная техническая поддержка</h3><p class="card__text">Возможность организации расширенной техподдержки с 6:00 до 22:00 без выходных.</p><img class="card__img" src="img/icons/support3.svg" width="84" height="84" alt=""></li>
+        <li class="card"><span class="card__num">04.</span><h3 class="card__title">Персональный менеджер проекта</h3><p class="card__text">Ваш менеджер проекта всегда в курсе текущего состояния проекта и в любой момент готов ответить на любые вопросы.</p><img class="card__img" src="img/icons/support4.svg" width="85" height="84" alt=""></li>
+        <li class="card"><span class="card__num">05.</span><h3 class="card__title">Удобные способы оплаты</h3><p class="card__text">Безналичный расчет по договору или электронные деньги: WebMoney, Яндекс.Деньги, Paypal.</p><img class="card__img" src="img/icons/support5.svg" width="89" height="96" alt=""></li>
+        <li class="card"><span class="card__num">06.</span><h3 class="card__title">Работаем с SLA и NDA</h3><p class="card__text">Работа в рамках соглашений о конфиденциальности и об уровне качества работ.</p><img class="card__img" src="img/icons/support6.svg" width="84" height="84" alt=""></li>
+        <li class="card"><span class="card__num">07.</span><h3 class="card__title">Штатные специалисты</h3><p class="card__text">Надежные штатные специалисты, никаких фрилансеров.</p><img class="card__img" src="img/icons/support7.svg" width="85" height="84" alt=""></li>
+        <li class="card"><span class="card__num">08.</span><h3 class="card__title">Удобные каналы связи</h3><p class="card__text">Консультации по телефону, скайпу, в месенджерах.</p><img class="card__img" src="img/icons/support8.svg" width="85" height="80" alt=""></li>
+      </ul>
+    </div>
+
+    <div class="expertise">
+      <div class="container expertise__inner">
+        <img class="expertise__img" src="img/laptop.png" width="1134" height="1094" alt="Панель управления проектами Drupal-coder на экране ноутбука" loading="lazy">
+        <div class="expertise__text">
+          <h2 class="title title--left title--light">Экспертиза в Drupal, опыт 14&nbsp;лет!</h2>
+          <ul class="facts">
+            <li>Только системный подход – контроль версий, резервирование и тестирование!</li>
+            <li>Только Drupal сайты, не берем на поддержку сайты на других CMS!</li>
+            <li>Участвуем в разработке ядра Drupal и модулей на Drupal.org, разрабатываем <a href="#cases">свои модули Drupal</a></li>
+            <li>Поддерживаем сайты на Drupal 5, 6, 7 и 8</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Тарифы -->
+  <section class="section tariffs" id="tariffs">
+    <div class="tariffs__bg" aria-hidden="true"></div>
+    <div class="container">
+      <h2 class="title">Тарифы</h2>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan__head">
+            <h3 class="plan__name">Стартовый</h3>
+          </div>
+          <ul class="plan__list">
+            <li>Консультации и работы по SEO</li>
+            <li>Услуги дизайнера</li>
+            <li>Неиспользованные оплаченные часы переносятся на следующий месяц</li>
+            <li>Предоплата от 6 000 рублей в месяц</li>
+          </ul>
+          <a class="btn btn--outline-red" href="#contact" data-plan="Стартовый">Свяжитесь с нами!</a>
+        </article>
+        <article class="plan plan--main">
+          <div class="plan__head">
+            <h3 class="plan__name">Бизнес</h3>
+          </div>
+          <ul class="plan__list">
+            <li>Консультации и работы по SEO</li>
+            <li>Услуги дизайнера</li>
+            <li>Высокое время реакции - до 2 рабочих дней</li>
+            <li>Неиспользованные оплаченные часы не переносятся</li>
+            <li>Предоплата от 30 000 рублей в месяц</li>
+          </ul>
+          <a class="btn btn--red" href="#contact" data-plan="Бизнес">Свяжитесь с нами!</a>
+        </article>
+        <article class="plan">
+          <div class="plan__head">
+            <h3 class="plan__name">VIP</h3>
+          </div>
+          <ul class="plan__list">
+            <li>Консультации и работы по SEO</li>
+            <li>Услуги дизайнера</li>
+            <li>Максимальное время реакции - в день обращения</li>
+            <li>Неиспользованные оплаченные часы не переносятся</li>
+            <li>Предоплата от 270 000 рублей в месяц</li>
+          </ul>
+          <a class="btn btn--outline-red" href="#contact" data-plan="VIP">Свяжитесь с нами!</a>
+        </article>
+      </div>
+      <p class="tariffs__note">Вам не подходят наши тарифы? Оставьте заявку и мы предложим вам индивидуальные условия!</p>
+      <a class="tariffs__link" href="#contact" data-plan="Индивидуальный тариф">Получить индивидуальный тариф</a>
+    </div>
+  </section>
+
+<!-- P2-H01 -->
+
+<!-- P2-H02 -->
+
+
+
+<!-- P2-H03 -->
+
+
+
+  
+  
+
+  
+
+<!-- P2-H04 -->
+
+<!-- P2-H05 -->
+
+<!-- P3-H04 -->
+
+<!-- P3-H05 -->
+<!-- P3-H06 -->
+</main>
+
+<!-- P2-H06 -->
+
+<!-- P3-H07 -->
+
+<!-- P3-H08 -->
 
 </body>
 </html>
