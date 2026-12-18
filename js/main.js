@@ -17,7 +17,29 @@
         return String(number).padStart(2, "0");
     }
 
-/* P3-J01 */
+    /* ---------- Плавное раскрытие блока по высоте (CSS-transition) ---------- */
+
+    function expand(panel) {
+        panel.dataset.state = "open";
+        panel.style.height = panel.scrollHeight + "px";
+        window.setTimeout(function () {
+            if (panel.dataset.state === "open") {
+                panel.style.height = "auto";
+            }
+        }, 380);
+    }
+
+    function collapse(panel) {
+        panel.dataset.state = "closed";
+        panel.style.height = panel.scrollHeight + "px";
+        window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+                if (panel.dataset.state === "closed") {
+                    panel.style.height = "0px";
+                }
+            });
+        });
+    }
 
     /* ---------- Меню ---------- */
 
@@ -195,9 +217,172 @@
         show(0);
     }
 
-/* P3-J02 */
+    /* ---------- FAQ ---------- */
 
-/* P3-J03 */
+    function initFaq() {
+        const items = all(".faq__item");
+
+        function setItem(item, isOpen) {
+            const panel = one(".faq__a", item);
+            item.classList.toggle("is-open", isOpen);
+            one(".faq__q", item).setAttribute("aria-expanded", String(isOpen));
+            if (isOpen) {
+                expand(panel);
+            } else {
+                collapse(panel);
+            }
+        }
+
+        items.forEach(function (item) {
+            const panel = one(".faq__a", item);
+            if (item.classList.contains("is-open")) {
+                panel.dataset.state = "open";
+                panel.style.height = "auto";
+            } else {
+                panel.dataset.state = "closed";
+                panel.style.height = "0px";
+            }
+            one(".faq__q", item).addEventListener("click", function () {
+                const willOpen = !item.classList.contains("is-open");
+                items.forEach(function (other) {
+                    if (other !== item && other.classList.contains("is-open")) {
+                        setItem(other, false);
+                    }
+                });
+                setItem(item, willOpen);
+            });
+        });
+    }
+
+    /* ---------- Форма ---------- */
+
+    function initForm() {
+        const form = one("#contactForm");
+        const button = one("#submitBtn");
+        const status = one("#formStatus");
+        const data = window.contactData;
+        const fields = data.fields;
+        let autoMessage = "";
+
+        function values() {
+            const draft = {};
+            fields.forEach(function (name) {
+                draft[name] = form.elements[name].value;
+            });
+            return draft;
+        }
+
+        function saveDraft() {
+            data.write(values(), "footer");
+        }
+
+        function setError(name, message) {
+            const field = one("[data-err=\"" + name + "\"]", form).closest(".field");
+            one("[data-err=\"" + name + "\"]", form).textContent = message;
+            field.classList.toggle("has-error", message !== "");
+            if (form.elements[name]) {
+                form.elements[name].setAttribute("aria-invalid", String(message !== ""));
+            }
+        }
+
+        function validate() {
+            const errors = data.validate(values(), form.elements.agree.checked);
+            let firstInvalid = null;
+            ["name", "phone", "email", "agree"].forEach(function (name) {
+                setError(name, errors[name] || "");
+                if (errors[name] && !firstInvalid) {
+                    firstInvalid = form.elements[name];
+                }
+            });
+            if (firstInvalid) {
+                firstInvalid.focus();
+            }
+            return firstInvalid === null;
+        }
+
+        function showStatus(kind, text) {
+            status.className = "form__status is-" + kind;
+            status.textContent = text;
+        }
+
+        function setLoading(isLoading) {
+            button.disabled = isLoading;
+            button.classList.toggle("is-loading", isLoading);
+            button.setAttribute("aria-busy", String(isLoading));
+            one(".btn__label", button).textContent = (
+                isLoading
+                ? "Отправляем…"
+                : "Свяжитесь с нами"
+            );
+        }
+
+        function send() {
+            setLoading(true);
+            showStatus("", "");
+            data.send(values()).then(function () {
+                form.reset();
+                saveDraft();
+                autoMessage = "";
+                showStatus("ok", "Спасибо! Заявка отправлена, наш менеджер свяжется с вами.");
+            }).catch(function () {
+                showStatus("error", "Не удалось отправить заявку. Пожалуйста, отправьте форму ещё раз.");
+            }).then(function () {
+                setLoading(false);
+            });
+        }
+
+        function restore() {
+            const draft = data.read();
+            fields.forEach(function (name) {
+                form.elements[name].value = draft[name];
+            });
+        }
+
+        restore();
+        form.addEventListener("draftchange", function (event) {
+            if (event.detail === "dialog") {
+                restore();
+                form.elements.agree.checked = false;
+                ["name", "phone", "email", "agree"].forEach(function (name) {
+                    setError(name, "");
+                });
+                showStatus("", "");
+            }
+        });
+
+        form.addEventListener("input", function (event) {
+            const name = event.target.name;
+            if (name && one("[data-err=\"" + name + "\"]", form)) {
+                setError(name, "");
+            }
+            if (fields.includes(name)) {
+                saveDraft();
+            }
+        });
+        form.addEventListener("change", function (event) {
+            if (event.target.name === "agree") {
+                setError("agree", "");
+            }
+        });
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (!button.disabled && validate()) {
+                send();
+            }
+        });
+
+        // кнопки тарифов подставляют выбранный тариф в комментарий
+        all("[data-plan]").forEach(function (link) {
+            link.addEventListener("click", function () {
+                const message = form.elements.message;
+                if (!message.disabled && (message.value === "" || message.value === autoMessage)) {
+                    autoMessage = "Здравствуйте! Интересует тариф «" + link.dataset.plan + "».";
+                    message.value = autoMessage;
+                    saveDraft();
+                }
+            });
+        });
+    }
 
     /* ---------- Бесконечные ленты логотипов ---------- */
 
@@ -293,6 +478,7 @@
     initVideo();
     initMenu();
     initSlider();
-/* P3-J04 */
+    initFaq();
+    initForm();
     initMarquee();
 }());
